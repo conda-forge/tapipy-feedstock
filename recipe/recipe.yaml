@@ -43,7 +43,9 @@ tests:
       imports:
         - tapipy
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Python lib for interacting with an instance of the Tapis API Framework
