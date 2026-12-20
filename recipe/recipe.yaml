@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: 25.4.0
+  version: "26.4.0"
 
 package:
   name: tapipy
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/t/tapipy/tapipy-${{ version }}.tar.gz
-  sha256: f2a2410e7a3c3b3b9d1223a244d61b968dbb0537989446ccb43eece61ead27c7
+  sha256: 08202baece800fc371c5f43777c6c0d92707b5895db9d8612e47a7e9b82ffddc
 
 build:
   number: 0
@@ -19,8 +19,7 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - poetry >=2.0
-    - poetry-core
+    - hatchling
     - pip
   run:
     - python >=${{ python_min }}
@@ -35,7 +34,7 @@ requirements:
     - requests >=2.20.0,<3.0.0
     - atomicwrites >=1.4.0,<2.0.0
     - cryptography >=3.3.2
-    - jsonschema >=4.8.0,<5.0.0
+    - jsonschema >=4.8.0,<4.18
     - pyyaml >=5.4
     - cloudpickle >=1.6.0
 
@@ -44,7 +43,9 @@ tests:
       imports:
         - tapipy
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Python lib for interacting with an instance of the Tapis API Framework
